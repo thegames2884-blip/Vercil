@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kattatosh Dam olish maskani — Samarqand</title>
+  <meta name="description" content="Tog' bag'rida joylashgan dam olish maskani: basseyn, xonalar, oshxona, tabiat va faollik zonalari. Samarqand." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #121821;
+      --text: #eaf0f7;
+      --muted: #a9b6c7;
+      --primary: #3aa0ff;
+      --primary-700: #1f7bd6;
+      --outline: #2a3646;
+      --accent: #7bd389;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(8px);
+      background: rgba(11, 15, 20, 0.7);
+      border-bottom: 1px solid #1a2230;
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; }
+    .brand-emoji { font-size: 22px; }
+    .nav { display: flex; gap: 18px; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav a:hover { color: var(--text); }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--outline); color: var(--text); padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+
+    /* Mobile nav */
+    .mobile-nav { display: none; flex-direction: column; gap: 0; background: #0d1520; border-bottom: 1px solid #1a2230; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { padding: 14px 20px; color: var(--muted); text-decoration: none; font-weight: 600; border-bottom: 1px solid #1a2230; }
+    .mobile-nav a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: radial-gradient(1200px 500px at 20% 0%, rgba(58,160,255,0.15), transparent 60%),
+                  radial-gradient(800px 400px at 80% 10%, rgba(123,211,137,0.12), transparent 60%);
+      padding: 64px 0 48px;
+      overflow: hidden;
+    }
+    .hero-inner { text-align: center; position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); margin: 0 0 10px; }
+    .hero p { color: var(--muted); margin: 0 0 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 10px; text-decoration: none;
+      font-weight: 600; border: 1px solid transparent; cursor: pointer; font-size: 14px;
+    }
+    .btn.primary { background: var(--primary); color: #06121f; }
+    .btn.primary:hover { background: var(--primary-700); }
+    .btn.outline { border-color: var(--outline); color: var(--text); background: none; }
+    .btn.outline:hover { border-color: var(--primary); color: var(--text); }
+    .btn.ghost { color: var(--text); background: rgba(255,255,255,0.06); border-color: transparent; }
+    .btn.ghost:hover { background: rgba(255,255,255,0.12); }
+
+    /* Snow effect */
+    .snowflake {
+      position: fixed;
+      top: -2em;
+      font-size: 1.2em;
+      user-select: none;
+      pointer-events: none;
+      animation-name: fall;
+      animation-timing-function: linear;
+      z-index: 0;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh); opacity: 0.5; }
+    }
+
+    /* Sections */
+    .section { padding: 48px 0; }
+    .section h2 { font-size: clamp(22px, 3vw, 32px); margin: 0 0 16px; }
+    .section p { color: var(--muted); line-height: 1.7; }
+
+    /* Chips */
+    .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px; text-decoration: none;
+      color: var(--text); border: 1px solid var(--outline); background: rgba(255,255,255,0.04);
+      font-size: 14px; transition: border-color .2s;
+    }
+    .chip:hover { border-color: var(--primary); }
+
+    /* Filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-btn {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--outline);
+      background: rgba(255,255,255,0.04); color: var(--text); cursor: pointer;
+      font-weight: 600; font-size: 14px; transition: all .2s;
+    }
+    .filter-btn:hover { border-color: var(--primary); }
+    .filter-btn.active { border-color: var(--primary); background: rgba(58,160,255,0.12); color: var(--primary); }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card); border: 1px solid #1a2230; border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 14px 40px rgba(0,0,0,0.45); }
+    .card.big { grid-column: span 2; }
+    .card.hidden { display: none; }
+    @media (max-width: 640px) { .card.big { grid-column: span 1; } }
+
+    .thumb { position: relative; background: #0d1520; }
+    .thumb img { width: 100%; height: 200px; object-fit: cover; display: block; transition: opacity .3s; }
+    .thumb img.loading { opacity: 0; }
+    .thumb img.loaded { opacity: 1; }
+
+    /* Image placeholder when image fails to load */
+    .img-placeholder {
+      width: 100%; height: 200px;
+      display: none;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 8px;
+      background: linear-gradient(135deg, #121821 0%, #0d1520 100%);
+      color: var(--muted); font-size: 13px;
+    }
+    .img-placeholder .icon { font-size: 32px; opacity: 0.5; }
+    .thumb img.error ~ .img-placeholder { display: flex; }
+    .thumb img.error { display: none; }
+
+    .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.4), rgba(0,0,0,0.05));
+      opacity: 0; transition: opacity .2s ease;
+    }
+    .card:hover .overlay { opacity: 1; }
+
+    .caption { padding: 12px; display: grid; gap: 8px; }
+    .info { display: grid; gap: 4px; }
+    .name { font-weight: 700; font-size: 15px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .caption .view-btn {
+      justify-self: start; padding: 7px 12px; border-radius: 10px;
+      border: 1px solid var(--outline); background: rgba(255,255,255,0.06);
+      color: var(--text); cursor: pointer; font-size: 13px; font-weight: 600;
+      transition: all .2s;
+    }
+    .caption .view-btn:hover { border-color: var(--primary); background: rgba(58,160,255,0.12); color: var(--primary); }
+
+    /* Contact */
+    .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+    .contact-card {
+      display: flex; align-items: center; gap: 12px; padding: 14px;
+      border-radius: 12px; background: var(--card); border: 1px solid #1a2230;
+      text-decoration: none; color: var(--text);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .contact-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .contact-card .icon { font-size: 22px; }
+    .contact-card strong { display: block; font-size: 14px; font-weight: 700; }
+    .contact-card span { font-size: 13px; color: var(--muted); }
+
+    /* Modal */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+    .modal.open { display: flex; }
+    .modal-content { position: relative; max-width: min(900px, 92%); }
+    .modal img {
+      max-width: 100%; max-height: 80vh;
+      border-radius: 14px; border: 1px solid #1a2230;
+      box-shadow: var(--shadow); display: block;
+    }
+    .modal-close {
+      position: absolute; top: -14px; right: -14px;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; background: #1a2230; color: var(--text);
+      border: 1px solid var(--outline); border-radius: 50%; cursor: pointer;
+      transition: background .2s;
+    }
+    .modal-close:hover { background: var(--primary); color: #06121f; }
+
+    /* Modal placeholder */
+    .modal-placeholder {
+      display: none; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px;
+      width: 400px; max-width: 92vw; height: 280px;
+      border-radius: 14px; background: #121821;
+      border: 1px solid #1a2230; color: var(--muted);
+    }
+    .modal-placeholder.show { display: flex; }
+    .modal-placeholder .icon { font-size: 48px; opacity: 0.4; }
+
+    /* Footer */
+    .site-footer { border-top: 1px solid #1a2230; padding: 20px 0; background: rgba(255,255,255,0.02); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-nav { display: flex; gap: 14px; flex-wrap: wrap; }
+    .footer-nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .footer-nav a:hover { color: var(--text); }
+    .footer-copy { color: var(--muted); font-size: 13px; }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .nav { display: none; }
+      .menu-toggle { display: inline-block; }
+    }
+    @media (max-width: 480px) {
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Nav -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-emoji">🪨</span>
+        <span class="brand-text">Kattatosh Dam olish maskani</span>
+      </a>
+      <nav class="nav">
+        <a href="#about">Biz haqimizda</a>
+        <a href="#gallery">Galereya</a>
+        <a href="#contact">Bog'lanish</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" onclick="closeMobileNav()">Biz haqimizda</a>
+    <a href="#gallery" onclick="closeMobileNav()">Galereya</a>
+    <a href="#contact" onclick="closeMobileNav()">Bog'lanish</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1>Tog' bag'rida dam oling 🏔️</h1>
+      <p>Maskanimizda basseyn, oshxona, qulay xonalar va tabiat manzaralari — Samarqand.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="tel:+998992746047">👨‍💼 Admin: +998 99 274 60 47</a>
+        <a class="btn outline" href="tel:+998773153825">📞 Katta Admin: +998 77 315 38 25</a>
+        <a class="btn ghost" href="https://t.me/uzpython212" target="_blank" rel="noopener">👨‍💻 Sayt yaratuvchisi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2>Biz haqimizda</h2>
+      <p>
+        Dam olish maskanimiz tog' bag'rida joylashgan bo'lib, mehmonlar uchun qulay sharoitlar yaratilgan.
+        Savollaringiz bo'lsa, administratorlarimiz bilan bog'lanishingiz mumkin. Sayt bo'yicha savollar uchun
+        yaratuvchi bilan yozishishingiz mumkin.
+      </p>
+      <div class="about-links">
+        <a class="chip" href="https://t.me/UzPython212" target="_blank" rel="noopener">👩‍💻 Sayt yaratuvchisi</a>
+        <a class="chip" href="https://t.me/KattatoshDamolishMaskanibot" target="_blank" rel="noopener">🤖 Telegram bot</a>
+        <a class="chip" href="https://www.google.com/maps?q=39.407416,66.999012&ll=39.407416,66.999012&z=16" target="_blank" rel="noopener">📍 Manzil (Google Maps)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2>Galereya 🖼️</h2>
+
+      <div class="filters" role="group" aria-label="Galereya filtrlari">
+        <button class="filter-btn active" data-filter="all">Barcha</button>
+        <button class="filter-btn" data-filter="basseyn">Basseyn</button>
+        <button class="filter-btn" data-filter="interyer">Interyer</button>
+        <button class="filter-btn" data-filter="tungi">Tungi</button>
+        <button class="filter-btn" data-filter="hovli">Hovli</button>
+        <button class="filter-btn" data-filter="tog">Tog'</button>
+        <button class="filter-btn" data-filter="faollik">Faollik</button>
+        <button class="filter-btn" data-filter="xonalar">Xonalar</button>
+        <button class="filter-btn" data-filter="landshaft">Landshaft</button>
+        <button class="filter-btn" data-filter="tabiat">Tabiat</button>
+      </div>
+
+      <div class="grid" id="grid">
+
+        <figure class="card big" data-cat="basseyn">
+          <div class="thumb">
+            <img src="photo_10_2025-12-14_19-35-43.jpg" alt="Basseyn zonasi" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🏊</span><span>Basseyn zonasi</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Basseyn zonasi</span><span class="meta">Toza suv, quyosh panjaralari, tungi yoritish</span></div>
+            <button class="view-btn" data-img="photo_10_2025-12-14_19-35-43.jpg" data-name="Basseyn zonasi">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="interyer">
+          <div class="thumb">
+            <img src="photo_13_2025-12-14_19-35-43.jpg" alt="Interyer" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🛋️</span><span>Interyer</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Interyer</span><span class="meta">Yorug', zamonaviy, qulay mebel</span></div>
+            <button class="view-btn" data-img="photo_13_2025-12-14_19-35-43.jpg" data-name="Interyer">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tungi">
+          <div class="thumb">
+            <img src="1.jpg" alt="Tungi muhit" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌙</span><span>Tungi muhit</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tungi muhit</span><span class="meta">Kechki yoritish, sokin atmosfera</span></div>
+            <button class="view-btn" data-img="1.jpg" data-name="Tungi muhit">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="hovli">
+          <div class="thumb">
+            <img src="photo_12_2025-12-14_19-35-43.jpg" alt="Bog' va hovli" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌿</span><span>Bog' va hovli</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Bog' va hovli</span><span class="meta">Yashil hudud, dam olish stollar</span></div>
+            <button class="view-btn" data-img="photo_12_2025-12-14_19-35-43.jpg" data-name="Bog' va hovli">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tungi">
+          <div class="thumb">
+            <img src="3.jpg" alt="Tungi ko'rinish" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌃</span><span>Tungi ko'rinish</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tungi ko'rinish</span><span class="meta">Yoritilgan yo'laklar</span></div>
+            <button class="view-btn" data-img="3.jpg" data-name="Tungi ko'rinish">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tungi">
+          <div class="thumb">
+            <img src="4.jpg" alt="Tungi muhit" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌙</span><span>Tungi muhit</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tungi muhit</span><span class="meta">Sokin va salqin joy</span></div>
+            <button class="view-btn" data-img="4.jpg" data-name="Tungi muhit">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="faollik">
+          <div class="thumb">
+            <img src="5.jpg" alt="Faollik" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🏃</span><span>Faollik</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Faollik</span><span class="meta">Bog' mevalari, sayr</span></div>
+            <button class="view-btn" data-img="5.jpg" data-name="Faollik">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tabiat">
+          <div class="thumb">
+            <img src="7.jpg" alt="Tapchanlar va tabiat" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌳</span><span>Tapchanlar</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tapchanlar va tabiat</span><span class="meta">Salqin soya, qulay dam</span></div>
+            <button class="view-btn" data-img="7.jpg" data-name="Tapchanlar va tabiat">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tog">
+          <div class="thumb">
+            <img src="8.jpg" alt="Tog'lar va tabiat" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">⛰️</span><span>Tog'lar</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tog'lar va tabiat</span><span class="meta">Soya joy, keng manzara</span></div>
+            <button class="view-btn" data-img="8.jpg" data-name="Tog'lar va tabiat">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tog">
+          <div class="thumb">
+            <img src="10.jpg" alt="Tog'lar" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🏔️</span><span>Tog'lar</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tog'lar</span><span class="meta">Yorug', zamonaviy dam hududi</span></div>
+            <button class="view-btn" data-img="10.jpg" data-name="Tog'lar">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tog">
+          <div class="thumb">
+            <img src="photo_47_2025-12-14_19-35-43.jpg" alt="Tog' manzarasi" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌄</span><span>Tog' manzarasi</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tog' manzarasi</span><span class="meta">Tabiatga yaqin, tinch hudud</span></div>
+            <button class="view-btn" data-img="photo_47_2025-12-14_19-35-43.jpg" data-name="Tog' manzarasi">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tabiat">
+          <div class="thumb">
+            <img src="11.jpg" alt="Gullar" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌸</span><span>Gullar</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Gullar</span><span class="meta">Chiroyli kompozitsiyalar</span></div>
+            <button class="view-btn" data-img="11.jpg" data-name="Gullar">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tabiat">
+          <div class="thumb">
+            <img src="14.jpg" alt="Tabiat" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌿</span><span>Tabiat</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tabiat</span><span class="meta">Yorug', toza havo</span></div>
+            <button class="view-btn" data-img="14.jpg" data-name="Tabiat">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tog">
+          <div class="thumb">
+            <img src="16.jpg" alt="Tog'" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">☀️</span><span>Tog'</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tog'</span><span class="meta">Foydali quyosh</span></div>
+            <button class="view-btn" data-img="16.jpg" data-name="Tog'">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tog">
+          <div class="thumb">
+            <img src="17.jpg" alt="Tog'" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🏔️</span><span>Tog'</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tog'</span><span class="meta">Quyoshli manzara</span></div>
+            <button class="view-btn" data-img="17.jpg" data-name="Tog'">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tabiat">
+          <div class="thumb">
+            <img src="18.jpg" alt="Kattatosh petrogliflar" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🪨</span><span>Kattatosh</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Kattatosh</span><span class="meta">Qadimgi tosh — ov manzaralari</span></div>
+            <button class="view-btn" data-img="18.jpg" data-name="Kattatosh">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tabiat">
+          <div class="thumb">
+            <img src="19.jpg" alt="Tabiat" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌿</span><span>Tabiat</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tabiat</span><span class="meta">Keng manzara</span></div>
+            <button class="view-btn" data-img="19.jpg" data-name="Tabiat">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tabiat">
+          <div class="thumb">
+            <img src="20.jpg" alt="Kattatosh" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🪨</span><span>Kattatosh</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Kattatosh</span><span class="meta">Qadimiy tosh</span></div>
+            <button class="view-btn" data-img="20.jpg" data-name="Kattatosh">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tabiat">
+          <div class="thumb">
+            <img src="28.jpg" alt="Daraxtlar" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌲</span><span>Daraxtlar</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Daraxtlar</span><span class="meta">Katta soyali hudud</span></div>
+            <button class="view-btn" data-img="28.jpg" data-name="Daraxtlar">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="hovli">
+          <div class="thumb">
+            <img src="29.jpg" alt="Bog'" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌱</span><span>Bog'</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Bog'</span><span class="meta">Ekinlar, parvarish</span></div>
+            <button class="view-btn" data-img="29.jpg" data-name="Bog'">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tabiat">
+          <div class="thumb">
+            <img src="30.jpg" alt="Bahor" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌸</span><span>Bahor</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Bahor</span><span class="meta">Yashil tabiat, yoqimli havo</span></div>
+            <button class="view-btn" data-img="30.jpg" data-name="Bahor">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tabiat">
+          <div class="thumb">
+            <img src="31.jpg" alt="Bahor" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌼</span><span>Bahor</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Bahor</span><span class="meta">Toza havo, gullar</span></div>
+            <button class="view-btn" data-img="31.jpg" data-name="Bahor">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tabiat">
+          <div class="thumb">
+            <img src="32.jpg" alt="Tabiat" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌿</span><span>Tabiat</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tabiat</span><span class="meta">O'tlar, toza havo</span></div>
+            <button class="view-btn" data-img="32.jpg" data-name="Tabiat">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="xonalar">
+          <div class="thumb">
+            <img src="photo_22_2025-12-14_19-35-43.jpg" alt="Mehmon xonasi" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🛏️</span><span>Xona</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Mehmon xonasi</span><span class="meta">Qulay krovatlar, toza choyshab</span></div>
+            <button class="view-btn" data-img="photo_22_2025-12-14_19-35-43.jpg" data-name="Mehmon xonasi">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tungi">
+          <div class="thumb">
+            <img src="photo_33_2025-12-14_19-35-43.jpg" alt="Tungi muhit" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌃</span><span>Tungi muhit</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tungi muhit</span><span class="meta">Yorug'liklar, sokin atmosfera</span></div>
+            <button class="view-btn" data-img="photo_33_2025-12-14_19-35-43.jpg" data-name="Tungi muhit">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tog">
+          <div class="thumb">
+            <img src="photo_27_2025-12-14_19-35-43.jpg" alt="Teras" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌄</span><span>Teras</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Teras</span><span class="meta">Tepalikdan manzara</span></div>
+            <button class="view-btn" data-img="photo_27_2025-12-14_19-35-43.jpg" data-name="Teras">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="hovli">
+          <div class="thumb">
+            <img src="Hovli.jpg" alt="Hovli" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌺</span><span>Hovli</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Hovli</span><span class="meta">Gullar va bezaklar</span></div>
+            <button class="view-btn" data-img="Hovli.jpg" data-name="Hovli">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="tabiat">
+          <div class="thumb">
+            <img src="photo_9_2025-12-14_19-35-43.jpg" alt="Tabiat" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌿</span><span>Tabiat</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Tabiat</span><span class="meta">Kutib olish, info stend</span></div>
+            <button class="view-btn" data-img="photo_9_2025-12-14_19-35-43.jpg" data-name="Tabiat">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="faollik">
+          <div class="thumb">
+            <img src="photo_58_2025-12-14_19-35-43.jpg" alt="Faollik zonasi" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">⚽</span><span>Faollik zonasi</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Faollik zonasi</span><span class="meta">Bog' faollik zonasi</span></div>
+            <button class="view-btn" data-img="photo_58_2025-12-14_19-35-43.jpg" data-name="Faollik zonasi">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="hovli">
+          <div class="thumb">
+            <img src="photo_36_2025-12-14_19-35-43.jpg" alt="Hovli panorama" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌅</span><span>Hovli panorama</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Hovli</span><span class="meta">Keng panorama, suratga olish</span></div>
+            <button class="view-btn" data-img="photo_36_2025-12-14_19-35-43.jpg" data-name="Hovli panorama">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="landshaft">
+          <div class="thumb">
+            <img src="photo_44_2025-12-14_19-35-43.jpg" alt="Landshaft" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">🌳</span><span>Landshaft</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Landshaft</span><span class="meta">Yo'laklar, dekorativ o'simliklar</span></div>
+            <button class="view-btn" data-img="photo_44_2025-12-14_19-35-43.jpg" data-name="Landshaft">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+        <figure class="card" data-cat="basseyn">
+          <div class="thumb">
+            <img src="photo_28_2025-12-14_19-35-43.jpg" alt="Basseyn" loading="lazy">
+            <span class="overlay"></span>
+            <div class="img-placeholder"><span class="icon">💦</span><span>Basseyn</span></div>
+          </div>
+          <figcaption class="caption">
+            <div class="info"><span class="name">Basseyn</span><span class="meta">Keng hudud, dam kreslolari</span></div>
+            <button class="view-btn" data-img="photo_28_2025-12-14_19-35-43.jpg" data-name="Basseyn">🔍 Ko'rish</button>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Bog'lanish 📞</h2>
+      <div class="contact-cards">
+        <a class="contact-card" href="tel:+998992746047">
+          <span class="icon">📞</span>
+          <div>
+            <strong>Admin</strong>
+            <span>+998 99 274 60 47</span>
+          </div>
+        </a>
+        <a class="contact-card" href="tel:+998773153825">
+          <span class="icon">📞</span>
+          <div>
+            <strong>Katta Admin</strong>
+            <span>+998 77 315 38 25</span>
+          </div>
+        </a>
+        <a class="contact-card" href="https://t.me/UzPython212" target="_blank" rel="noopener">
+          <span class="icon">✈️</span>
+          <div>
+            <strong>Telegram</strong>
+            <span>👩‍💻 Sayt yaratuvchisi</span>
+          </div>
+        </a>
+        <a class="contact-card" href="https://t.me/KattatoshDamolishMaskanibot" target="_blank" rel="noopener">
+          <span class="icon">🤖</span>
+          <div>
+            <strong>Telegram Bot</strong>
+            <span>Avtomatik javob</span>
+          </div>
+        </a>
+        <a class="contact-card" href="https://www.google.com/maps?q=39.407416,66.999012&ll=39.407416,66.999012&z=16" target="_blank" rel="noopener">
+          <span class="icon">📍</span>
+          <div>
+            <strong>Manzil</strong>
+            <span>Google Maps da ochish</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal viewer -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-label="Rasm ko'rish oynasi">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Yopish">×</button>
+      <img id="modalImg" alt="Galereya rasmi" />
+      <div class="modal-placeholder" id="modalPlaceholder">
+        <span class="icon">🖼️</span>
+        <span>Rasm topilmadi</span>
+        <small style="color:var(--muted);font-size:12px;">Rasm fayli bir joyda bo'lishi kerak</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">© 2026 Kattatosh Dam olish maskani — Samarqand</span>
+      <nav class="footer-nav">
+        <a href="#about">Biz haqimizda</a>
+        <a href="#gallery">Galereya</a>
+        <a href="#contact">Bog'lanish</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // ── Mobile nav ──
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => mobileNav.classList.toggle('open'));
+    function closeMobileNav() { mobileNav.classList.remove('open'); }
+
+    // ── Image error handling ──
+    document.querySelectorAll('.thumb img').forEach(img => {
+      img.addEventListener('error', function() {
+        this.classList.add('error');
+        const ph = this.parentElement.querySelector('.img-placeholder');
+        if (ph) ph.style.display = 'flex';
+      });
+      img.addEventListener('load', function() {
+        this.classList.add('loaded');
+      });
+    });
+
+    // ── Gallery filter ──
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.grid .card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // ── Modal ──
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalPlaceholder = document.getElementById('modalPlaceholder');
+    const modalClose = document.getElementById('modalClose');
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.img;
+        const name = btn.dataset.name || '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        // Reset
+        modalImg.style.display = 'none';
+        modalPlaceholder.classList.remove('show');
+
+        const testImg = new Image();
+        testImg.onload = () => {
+          modalImg.src = src;
+          modalImg.alt = name;
+          modalImg.style.display = 'block';
+        };
+        testImg.onerror = () => {
+          modalPlaceholder.classList.add('show');
+        };
+        testImg.src = src;
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      modalImg.src = '';
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // ── Snow / Flower animation ──
+    function createFlake() {
+      const el = document.createElement('div');
+      el.classList.add('snowflake');
+      el.textContent = ['🌼','🌼','🌼','🌼','🌼'][Math.floor(Math.random()*5)];
+      el.style.left = Math.random() * window.innerWidth + 'px';
+      el.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      el.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      el.style.opacity = Math.random() * 0.5 + 0.3;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 12000);
+    }
+    setInterval(createFlake, 400);
+  </script>
+</body>
+</html>
